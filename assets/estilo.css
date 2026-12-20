@@ -135,6 +135,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @keyframes passa{0%,60%{left:-60%}100%{left:130%}}
 .btn-vidro{color:#fff3d6;border:1px solid rgba(233,184,81,.6);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
+/* ===== Presentes ===== */
+.presentes{text-align:center;padding-top:40px}
+.presentes .titulo-secao{font-size:clamp(2.6rem,11vw,3.8rem);margin-bottom:.15em}
+.presentes-sub{font-size:1.15rem;font-style:italic;color:var(--rosa);margin-bottom:26px}
+.tamanhos{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;max-width:560px;margin:0 auto}
+.tamanho{flex:1 1 140px;max-width:240px;padding:24px 12px 20px;border-radius:26px;background:radial-gradient(ellipse at 50% -10%,#fff8fb,#fbe3ec 60%,#f1c8d7);color:#7a2850;box-shadow:var(--sombra),0 0 0 1px rgba(196,136,34,.6),0 0 40px rgba(247,205,96,.15);position:relative}
+.tamanho::before{content:'';position:absolute;inset:7px;border-radius:20px;border:1.5px solid rgba(196,136,34,.55);pointer-events:none}
+.tamanho .icone{display:block;font-size:2.8rem;line-height:1.1;filter:drop-shadow(0 3px 4px rgba(150,60,90,.3))}
+.tamanho svg{width:54px;height:54px;fill:none;stroke:#c48822;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(150,90,20,.25))}
+.tamanho h4{font-family:'Cinzel',serif;font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;margin-top:6px}
+.tamanho .numero{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(3.2rem,14vw,4.2rem);line-height:1.05;padding:0 .1em;filter:drop-shadow(0 2px 1px rgba(90,40,10,.35))}
+.tamanho .etiqueta{display:inline-block;margin-top:2px;padding:.2em .9em;border-radius:99px;background:rgba(196,136,34,.14);font-style:italic;font-size:.95rem;color:#9b3d6a}
+.tamanhos .tamanho:nth-child(2){transition-delay:.15s}
+.presentes-nota{margin-top:26px;font-size:1.2rem;font-style:italic;color:#fff0f5}
+
 /* ===== RSVP ===== */
 .rsvp{padding-bottom:70px}
 .rsvp-moldura{position:relative;max-width:560px;margin:0 auto;padding:44px 26px 34px;text-align:center;border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#fff8fb 0%,#fbe3ec 55%,#f1c8d7 100%);color:#5d2142;box-shadow:var(--sombra),0 0 0 1px rgba(196,136,34,.6),0 0 0 8px rgba(251,227,236,.08),0 0 50px rgba(247,205,96,.18)}
