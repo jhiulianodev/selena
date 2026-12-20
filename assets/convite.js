@@ -66,8 +66,8 @@
   let aberto = false;
   function abrir() {
     if (aberto) return; aberto = true;
-    const r = $('#btnAbrir').getBoundingClientRect();
-    explosao(r.left + r.width / 2, r.top + r.height / 2, 90);
+    const r = $('#envelope').getBoundingClientRect();
+    explosao(r.left + r.width * .534, r.top + r.height * .5, 110);
     if (navigator.vibrate) navigator.vibrate(30);
     abertura.classList.add('saindo');
     cinema.hidden = false;
@@ -140,23 +140,6 @@
     const z = (n) => String(n).padStart(2, '0');
     $('#cDias').textContent = dias; $('#cHoras').textContent = z(h); $('#cMin').textContent = z(m); $('#cSeg').textContent = z(s);
   }
-
-  /* ---------- Agenda (.ics) ---------- */
-  function salvarAgenda() {
-    const ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Convite Selena//PT-BR', 'BEGIN:VEVENT',
-      'UID:selena15-20270213@convite', 'DTSTAMP:20261220T000000Z',
-      'DTSTART:20270213T220000Z', 'DTEND:20270214T040000Z',
-      'SUMMARY:15 anos da Selena ✨', 'LOCATION:RR Eventos - Rua Bélgica\\, 139 - Jardim dos Ipês',
-      'DESCRIPTION:Baile de 15 anos da Selena Heyka Abe. Sábado às 19h.',
-      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Amanhã é o baile da Selena!', 'END:VALARM',
-      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    a.download = 'Selena-15-anos.ics'; document.body.appendChild(a); a.click(); a.remove();
-  }
-  $('#btnAgenda').addEventListener('click', salvarAgenda);
-  $('#modalAgenda').addEventListener('click', salvarAgenda);
 
   /* ---------- Formulário de presença ---------- */
   const form = $('#formRsvp'), nome = $('#nome'), pessoas = $('#pessoas'), tel = $('#telefone');
@@ -235,11 +218,9 @@
     if (d.vai) {
       $('#modalTitulo').textContent = 'Presença confirmada!';
       $('#modalTexto').innerHTML = `Obrigada, <b>${esc(primeiro)}</b>! 💖<br>Sua presença ${d.pessoas > 1 ? `e a de mais <b>${d.pessoas - 1}</b> pessoa${d.pessoas - 1 > 1 ? 's' : ''} estão` : 'está'} confirmada${d.pessoas > 1 ? 's' : ''}.<br>Mal posso esperar para celebrar com você!`;
-      $('#modalAgenda').hidden = false;
     } else {
       $('#modalTitulo').textContent = 'Obrigada pelo carinho!';
       $('#modalTexto').innerHTML = `Que pena, <b>${esc(primeiro)}</b>! Vou sentir sua falta.<br>Obrigada por avisar com tanto carinho. 💕`;
-      $('#modalAgenda').hidden = true;
     }
     modal.hidden = false;
     if (d.vai) { explosao(innerWidth / 2, innerHeight * .35, 160); setTimeout(() => explosao(innerWidth * .2, innerHeight * .5, 70), 350); setTimeout(() => explosao(innerWidth * .8, innerHeight * .5, 70), 600); }

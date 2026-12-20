@@ -34,15 +34,15 @@
     <p class="sobretitulo">Você recebeu</p>
     <h1 class="script ouro brilho">um convite especial</h1>
   </div>
-  <button id="btnAbrir" class="selo" aria-label="Toque para abrir o convite">
-    <span class="selo-anel"></span>
-    <span class="selo-anel a2"></span>
-    <span class="selo-anel a3"></span>
-    <span class="selo-centro"><span class="script">S</span></span>
-  </button>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Toque no envelope para abrir o convite">
+    <img src="assets/img/envelope-card.jpg" alt="Envelope rosa com selo dourado S">
+    <span class="alvo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="toque-aqui" aria-hidden="true"><b>👆</b>Toque aqui</span>
+  </div>
   <div class="abertura-base">
-    <p class="dica"><span class="dedo">✦</span> Toque no selo para abrir <span class="dedo">✦</span></p>
-    <p class="som">🔊 Ative o som do celular</p>
+    <button id="btnAbrir" class="btn btn-ouro btn-abrir">✉&nbsp; Abrir o convite</button>
+    <p class="dica">Toque no envelope ou no botão acima</p>
+    <p class="som">🔊 Ligue o som do celular para ouvir a música</p>
   </div>
 </section>
 
@@ -140,7 +140,6 @@
       </div>
       <div class="acoes revela">
         <a class="btn btn-ouro" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=RR%20Eventos%20Rua%20B%C3%A9lgica%20139%20Jardim%20dos%20Ip%C3%AAs">📍 Como chegar</a>
-        <button class="btn btn-vidro" id="btnAgenda">🗓️ Salvar na agenda</button>
       </div>
     </div>
   </section>
@@ -220,8 +219,7 @@
     <div class="divisor"><i></i><b></b><i></i></div>
     <p class="modal-data">Sábado · 13 de fevereiro de 2027 · 19h<br>RR Eventos · Rua Bélgica, 139</p>
     <div class="acoes">
-      <button class="btn btn-ouro" id="modalAgenda">🗓️ Salvar na agenda</button>
-      <button class="btn btn-vidro" id="modalFechar">Fechar</button>
+      <button class="btn btn-ouro" id="modalFechar">Fechar</button>
     </div>
   </div>
 </div>
