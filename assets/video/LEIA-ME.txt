@@ -1,0 +1,2 @@
+Coloque aqui o arquivo do vídeo com o nome: convite.mp4
+Se ele existir, a página usa ele. Se não, usa o vídeo hospedado no Higgsfield.

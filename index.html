@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selena · Meus 15 Anos</title>
+<meta name="description" content="Você foi convidado para os 15 anos da Selena. Sábado, 13 de fevereiro de 2027, às 19h, no RR Eventos.">
+<meta name="theme-color" content="#1b0a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Selena · Meus 15 Anos">
+<meta property="og:description" content="Um convite especial para você ✨ Sábado, 13/02/2027 às 19h · RR Eventos">
+<meta property="og:image" content="https://jhiulianodev.github.io/selena/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/envelope.jpg">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body class="travado">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".45" stop-color="#e9b851"/><stop offset="1" stop-color="#9a6417"/></linearGradient></defs></svg>
+<canvas id="brilhos" aria-hidden="true"></canvas>
+
+<!-- ============ 1. ENVELOPE (toque para abrir) ============ -->
+<section id="abertura" aria-label="Convite fechado">
+  <div class="abertura-fundo" style="background-image:url('assets/img/envelope.jpg')"></div>
+  <div class="abertura-veu"></div>
+  <div class="abertura-topo">
+    <p class="sobretitulo">Você recebeu</p>
+    <h1 class="script ouro brilho">um convite especial</h1>
+  </div>
+  <button id="btnAbrir" class="selo" aria-label="Toque para abrir o convite">
+    <span class="selo-anel"></span>
+    <span class="selo-anel a2"></span>
+    <span class="selo-anel a3"></span>
+    <span class="selo-centro"><span class="script">S</span></span>
+  </button>
+  <div class="abertura-base">
+    <p class="dica"><span class="dedo">✦</span> Toque no selo para abrir <span class="dedo">✦</span></p>
+    <p class="som">🔊 Ative o som do celular</p>
+  </div>
+</section>
+
+<!-- ============ 2. VÍDEO ============ -->
+<section id="cinema" aria-label="Vídeo do convite" hidden>
+  <div class="cinema-fundo"></div>
+  <div class="cinema-quadro">
+    <video id="video" playsinline webkit-playsinline preload="auto" poster="assets/img/envelope.jpg">
+      <source src="assets/video/convite.mp4" type="video/mp4">
+      <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NkqUab8NzeWZhmP08VE3BxyFSq/99f169f7-9210-48f4-93ba-cb275e8ba54c.mp4" type="video/mp4">
+    </video>
+    <div class="carregando" id="carregando"><span></span><p>Preparando a magia…</p></div>
+    <div class="cinema-barra"><span id="progresso"></span></div>
+    <button class="cinema-btn som-btn" id="btnSom" aria-label="Ligar ou desligar o som">🔊</button>
+    <button class="cinema-btn pular" id="btnPular">Pular vídeo ›</button>
+  </div>
+</section>
+
+<!-- ============ 3. CONVITE ============ -->
+<main id="convite" hidden>
+
+  <!-- Capa -->
+  <header class="capa">
+    <div class="capa-fundo" style="background-image:url('assets/img/castelo.jpg')"></div>
+    <div class="capa-veu"></div>
+    <div class="petalas" aria-hidden="true"></div>
+    <div class="capa-conteudo">
+      <svg class="coroa" viewBox="0 0 120 80" aria-hidden="true">
+        <path d="M10 66 L4 22 L32 44 L46 12 L60 36 L74 12 L88 44 L116 22 L110 66 Z" fill="url(#gC)" stroke="#7a4b10" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="10" y="64" width="100" height="10" rx="3" fill="url(#gC)" stroke="#7a4b10" stroke-width="1.2"/>
+        <circle cx="4" cy="20" r="4" fill="#fde7ef"/><circle cx="46" cy="10" r="4" fill="#fde7ef"/><circle cx="74" cy="10" r="4" fill="#fde7ef"/><circle cx="116" cy="20" r="4" fill="#fde7ef"/>
+        <path d="M60 40 L66 50 L60 60 L54 50 Z" fill="#f6a6c3" stroke="#7a4b10" stroke-width="1"/>
+      </svg>
+      <p class="sobretitulo revela">Meus quinze anos</p>
+      <h2 class="nome script ouro brilho revela">Selena</h2>
+      <p class="sobrenome revela">HEYKA ABE</p>
+      <div class="divisor revela"><i></i><b></b><i></i></div>
+      <p class="data-capa revela">13 · 02 · 2027</p>
+    </div>
+    <a href="#mensagem" class="rolar" aria-label="Ver o convite">
+      <span>role para ver</span><i></i>
+    </a>
+  </header>
+
+  <!-- Mensagem -->
+  <section id="mensagem" class="bloco">
+    <div class="cartao papel revela">
+      <span class="canto c1"></span><span class="canto c2"></span><span class="canto c3"></span><span class="canto c4"></span>
+      <p class="script titulo-script">Era uma vez…</p>
+      <p class="texto">
+        uma princesa que sonhou com uma noite mágica, cheia de luz, música e das pessoas que ela mais ama.
+        Essa noite está chegando, e o sonho só fica completo com <em>você</em> lá.
+      </p>
+      <p class="texto">Com todo o carinho, convido você para celebrar comigo os meus 15 anos.</p>
+      <p class="assinatura script ouro">Selena</p>
+    </div>
+  </section>
+
+  <!-- Contagem regressiva -->
+  <section class="bloco contagem-bloco">
+    <p class="sobretitulo revela">Faltam</p>
+    <div class="contagem revela" id="contagem">
+      <div><b id="cDias">--</b><span>dias</span></div>
+      <div><b id="cHoras">--</b><span>horas</span></div>
+      <div><b id="cMin">--</b><span>min</span></div>
+      <div><b id="cSeg">--</b><span>seg</span></div>
+    </div>
+    <p class="contagem-fim revela">para a noite mais encantada do ano ✨</p>
+  </section>
+
+  <!-- Detalhes -->
+  <section id="detalhes" class="bloco detalhes" style="background-image:url('assets/img/salao.jpg')">
+    <div class="detalhes-veu"></div>
+    <div class="detalhes-conteudo">
+      <h3 class="titulo-secao revela"><span class="script ouro">O Baile</span></h3>
+      <div class="info-grade">
+        <article class="info revela">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5Z"/></svg>
+          <h4>Data</h4>
+          <p class="destaque">Sábado</p>
+          <p>13 de fevereiro de 2027</p>
+        </article>
+        <article class="info revela">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <h4>Horário</h4>
+          <p class="destaque">19 horas</p>
+          <p>Chegue cedinho para a entrada da princesa</p>
+        </article>
+        <article class="info revela">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <h4>Local</h4>
+          <p class="destaque">RR Eventos</p>
+          <p>Rua Bélgica, 139<br>Jardim dos Ipês</p>
+        </article>
+      </div>
+      <div class="acoes revela">
+        <a class="btn btn-ouro" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=RR%20Eventos%20Rua%20B%C3%A9lgica%20139%20Jardim%20dos%20Ip%C3%AAs">📍 Como chegar</a>
+        <button class="btn btn-vidro" id="btnAgenda">🗓️ Salvar na agenda</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmação de presença -->
+  <section id="confirmar" class="bloco rsvp">
+    <div class="rsvp-moldura revela">
+      <span class="canto c1"></span><span class="canto c2"></span><span class="canto c3"></span><span class="canto c4"></span>
+      <svg class="coroa mini" viewBox="0 0 120 80" aria-hidden="true">
+        <path d="M10 66 L4 22 L32 44 L46 12 L60 36 L74 12 L88 44 L116 22 L110 66 Z" fill="url(#gC)" stroke="#7a4b10" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="10" y="64" width="100" height="10" rx="3" fill="url(#gC)"/>
+      </svg>
+      <h3 class="titulo-secao"><span class="script ouro brilho">Confirme sua presença</span></h3>
+      <p class="rsvp-sub">Sua resposta me ajuda a preparar cada detalhe com carinho.<br>Confirme assim que puder, por favor.</p>
+
+      <form id="formRsvp" novalidate>
+        <div class="campo">
+          <label for="nome">Seu nome completo <span class="obrig">*</span></label>
+          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria Aparecida Souza" maxlength="80" required>
+          <small class="erro" id="erroNome">Por favor, escreva seu nome completo.</small>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Você vai comparecer? <span class="obrig">*</span></legend>
+          <div class="escolha">
+            <label class="opcao"><input type="radio" name="vai" value="sim" checked><span>✨ Sim, estarei lá!</span></label>
+            <label class="opcao"><input type="radio" name="vai" value="nao"><span>Infelizmente não poderei</span></label>
+          </div>
+        </fieldset>
+
+        <div class="campo" id="campoPessoas">
+          <label for="pessoas">Quantas pessoas vão, contando com você? <span class="obrig">*</span></label>
+          <div class="contador">
+            <button type="button" class="ctr" id="menos" aria-label="Diminuir">−</button>
+            <input id="pessoas" name="pessoas" type="number" inputmode="numeric" min="1" max="10" value="1" required>
+            <button type="button" class="ctr" id="mais" aria-label="Aumentar">+</button>
+          </div>
+          <small class="ajuda" id="textoPessoas">Apenas você</small>
+          <small class="erro" id="erroPessoas">Informe de 1 a 10 pessoas.</small>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">WhatsApp <span class="opc">(opcional)</span></label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 90000-0000" maxlength="16">
+        </div>
+
+        <div class="campo">
+          <label for="recado">Deixe um recado para a Selena <span class="opc">(opcional)</span></label>
+          <textarea id="recado" name="recado" rows="3" maxlength="300" placeholder="Escreva uma mensagem carinhosa…"></textarea>
+        </div>
+
+        <button class="btn btn-ouro btn-grande" type="submit" id="btnEnviar">
+          <span class="txt">Confirmar presença</span><span class="girando" aria-hidden="true"></span>
+        </button>
+        <p class="erro-geral" id="erroGeral" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <div class="divisor"><i></i><b></b><i></i></div>
+    <p class="script ouro rodape-nome">Selena</p>
+    <p class="rodape-data">15 anos · 13.02.2027</p>
+    <button class="btn btn-vidro" id="btnRever">▶ Assistir o convite de novo</button>
+  </footer>
+</main>
+
+<!-- ============ Sucesso ============ -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+  <div class="modal-caixa">
+    <svg class="coroa" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M10 66 L4 22 L32 44 L46 12 L60 36 L74 12 L88 44 L116 22 L110 66 Z" fill="url(#gC)" stroke="#7a4b10" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="10" y="64" width="100" height="10" rx="3" fill="url(#gC)"/>
+    </svg>
+    <h3 id="modalTitulo" class="script ouro brilho">Presença confirmada!</h3>
+    <p id="modalTexto"></p>
+    <div class="divisor"><i></i><b></b><i></i></div>
+    <p class="modal-data">Sábado · 13 de fevereiro de 2027 · 19h<br>RR Eventos · Rua Bélgica, 139</p>
+    <div class="acoes">
+      <button class="btn btn-ouro" id="modalAgenda">🗓️ Salvar na agenda</button>
+      <button class="btn btn-vidro" id="modalFechar">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/convite.js"></script>
+</body>
+</html>
