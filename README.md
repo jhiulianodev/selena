@@ -22,36 +22,26 @@ Convite digital de princesa em rosa bebê e dourado.
 
 Hoje o vídeo carrega do servidor do Higgsfield. Se quiser deixar ele dentro do próprio repositório, envie o arquivo do vídeo para `assets/video/convite.mp4` — a página usa ele automaticamente quando existir.
 
-## Ligar a confirmação de presença no Supabase
+## Ligar a confirmação de presença (Planilha do Google — grátis, sem Supabase)
 
-1. No Supabase, abra **SQL Editor** e rode:
+As respostas caem direto numa planilha do Google, uma linha por convidado:
+**Data/hora · Nome · Vai? · Pessoas · WhatsApp · Recado**.
 
-```sql
-create table if not exists public.confirmacoes (
-  id         bigint generated always as identity primary key,
-  criado_em  timestamptz not null default now(),
-  nome       text    not null check (char_length(nome) between 3 and 80),
-  vai        boolean not null default true,
-  pessoas    int     not null default 1 check (pessoas between 0 and 10),
-  telefone   text,
-  recado     text    check (char_length(recado) <= 300)
-);
+1. Crie uma planilha nova no Google Planilhas (ex.: "Confirmações Selena 15 anos").
+2. No menu, vá em **Extensões → Apps Script**.
+3. Apague o que estiver lá e cole todo o conteúdo do arquivo `planilha-google.gs` deste repositório. Clique em **Salvar** (💾).
+4. Clique em **Implantar → Nova implantação** → no ícone de engrenagem escolha **App da Web**:
+   - **Executar como:** Eu
+   - **Quem pode acessar:** Qualquer pessoa
+5. Clique em **Implantar**, autorize com sua conta Google (se aparecer "app não verificado", clique em *Avançado → Acessar*).
+6. Copie o **URL do app da Web** (termina em `/exec`) e cole em `assets/config.js`, no campo `planilhaUrl`.
 
-alter table public.confirmacoes enable row level security;
+Pronto: cada confirmação vira uma linha na planilha.
 
--- convidados só podem ENVIAR (não conseguem ler a lista)
-create policy "convidado pode confirmar"
-  on public.confirmacoes for insert
-  to anon
-  with check (true);
-```
+### Total de convidados
+Em qualquer célula vazia da planilha:
+- Total de pessoas confirmadas: `=SOMASE(C:C;"Sim";D:D)`
+- Quantas respostas "Sim": `=CONT.SE(C:C;"Sim")`
 
-2. Em **Project Settings → API**, copie a *Project URL* e a chave *anon/publishable*.
-3. Cole as duas em `assets/config.js` (`supabaseUrl` e `supabaseKey`).
-
-Para ver o total de convidados confirmados:
-
-```sql
-select count(*) as respostas, sum(pessoas) as total_pessoas
-from public.confirmacoes where vai;
-```
+### Gerar a lista em PDF
+Na planilha: **Arquivo → Fazer download → PDF**. Ou baixe em `.xlsx`/`.csv` e peça ao Claude para montar a lista bonita em PDF.

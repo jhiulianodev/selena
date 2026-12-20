@@ -1,18 +1,14 @@
 /*
   CONFIGURAÇÃO DA CONFIRMAÇÃO DE PRESENÇA
   ---------------------------------------
-  Quando o Supabase estiver pronto, preencha os dois campos abaixo
-  (Supabase > Project Settings > API):
-    - supabaseUrl: a "Project URL"  (ex.: https://xxxx.supabase.co)
-    - supabaseKey: a chave pública "anon" / "publishable"
-  Enquanto estiverem vazios, o formulário funciona em modo de teste
-  (mostra a confirmação, mas não salva em lugar nenhum).
-  O SQL da tabela está no README.md.
+  As respostas vão para uma PLANILHA DO GOOGLE (sem Supabase).
+  Siga o passo a passo do README.md e cole abaixo o link do
+  "App da Web" que o Google gerar (termina em /exec).
+  Enquanto estiver vazio, o formulário funciona em modo de teste
+  (mostra a confirmação, mas não salva).
 */
 window.CONVITE_CONFIG = {
-  supabaseUrl: "",
-  supabaseKey: "",
-  tabela: "confirmacoes",
+  planilhaUrl: "",
 
   // Data e hora da festa (horário de Brasília)
   dataFesta: "2027-02-13T19:00:00-03:00",

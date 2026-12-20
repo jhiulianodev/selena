@@ -199,17 +199,18 @@
   });
 
   async function salvar(d) {
-    if (!C.supabaseUrl || !C.supabaseKey) {
+    if (!C.planilhaUrl) {
       await new Promise((r) => setTimeout(r, 900)); // modo de teste
-      console.info('[convite] Modo de teste — configure assets/config.js para salvar no Supabase.', d);
+      console.info('[convite] Modo de teste — cole o link da planilha em assets/config.js.', d);
       return;
     }
-    const resp = await fetch(`${C.supabaseUrl.replace(/\/$/, '')}/rest/v1/${C.tabela || 'confirmacoes'}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: C.supabaseKey, Authorization: `Bearer ${C.supabaseKey}`, Prefer: 'return=minimal' },
+    // Envia para o Google Apps Script (a planilha). "no-cors": o Google não devolve resposta legível,
+    // então consideramos enviado quando a requisição sai sem erro de rede.
+    await fetch(C.planilhaUrl, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(d)
     });
-    if (!resp.ok) throw new Error('Supabase ' + resp.status + ' ' + (await resp.text()));
   }
 
   const modal = $('#modal');
