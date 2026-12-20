@@ -50,7 +50,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @keyframes dedo{50%{transform:translateY(-10px)}}
 .btn-abrir{font-size:1rem;padding:1em 2.2em;animation:pulso-btn 2s ease-in-out infinite}
 @keyframes pulso-btn{50%{box-shadow:0 8px 34px rgba(247,205,96,.65),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(120,70,10,.4)}}
-.abertura-base .dica{margin-top:14px}
+.passos{list-style:none;display:flex;justify-content:center;gap:8px;margin:16px auto 0;flex-wrap:wrap}
+.passos li{display:flex;align-items:center;gap:6px;padding:.35em .75em .35em .4em;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(233,184,81,.45);font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#fff3d6;white-space:nowrap}
+.passos b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--metal);color:#4a2a06;font-size:.7rem}
 
 /* ===== 2. Cinema ===== */
 #cinema{position:fixed;inset:0;z-index:45;background:#000;display:grid;place-items:center;animation:aparece .8s both}
